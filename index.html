@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gyzenn Community // Premium Gaming Hub</title>
+  <meta name="description" content="Welcome to Gyzenn Community - A cinematic, immersive gaming portal for Minecraft Bedrock & Java. Explore premium mods, shaders, resources, and connect with players.">
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Dynamic Glow Blobs (Ambient Background) -->
+  <div class="glow-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Noise Texture & Grid Overlay -->
+  <div class="noise-overlay"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- 1. SPLASH SCREEN (Cinematic Loader) -->
+  <div id="splash-screen">
+    <div class="splash-box">
+      <!-- Animated Logo Container -->
+      <div class="splash-logo">
+        <div class="logo-orb-glow"></div>
+        <svg class="logo-svg" viewBox="0 0 100 100" width="90" height="90">
+          <defs>
+            <linearGradient id="gyzGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="50%" stop-color="#4facfe" />
+              <stop offset="100%" stop-color="#7f00ff" />
+            </linearGradient>
+          </defs>
+          <!-- Stylized futuristic 'G' and shield geometry -->
+          <path d="M50,15 L85,32 L85,68 L50,85 L15,68 L15,32 Z" fill="none" stroke="url(#gyzGrad)" stroke-width="4" stroke-linejoin="round" />
+          <path d="M35,42 L55,42 L55,58 L35,58 Z M50,30 L68,40 L68,60 L50,70 L32,60 L32,40 Z" fill="url(#gyzGrad)" opacity="0.8" />
+          <circle cx="50" cy="50" r="6" fill="#ffffff" />
+        </svg>
+        <span class="logo-text">GYZENN</span>
+        <span class="logo-subtext">COMMUNITY</span>
+      </div>
+      
+      <!-- Progress Bar & Logs -->
+      <div class="loader-container">
+        <div class="loader-bar-bg">
+          <div class="loader-bar-fill" id="splash-bar"></div>
+        </div>
+        <div class="loader-status">
+          <span id="splash-status-text">Connecting to servers...</span>
+          <span id="splash-percent">0%</span>
+        </div>
+      </div>
+      
+      <!-- Enter Trigger (Hidden initially) -->
+      <button class="enter-btn" id="btn-enter-community">
+        <span>ENTER COMMUNITY</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <!-- Terminal Log Stream -->
+      <div class="splash-terminal-log" id="splash-terminal"></div>
+    </div>
+  </div>
+
+  <!-- 2. FLOATING NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Brand Logo -->
+      <a href="#hero" class="nav-brand" id="nav-logo">
+        <div class="logo-icon-wrapper">
+          <svg viewBox="0 0 100 100" width="32" height="32">
+            <path d="M50,15 L85,32 L85,68 L50,85 L15,68 L15,32 Z" fill="none" stroke="url(#gyzGrad)" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="50" cy="50" r="10" fill="url(#gyzGrad)" />
+          </svg>
+        </div>
+        <span class="brand-title">GYZENN</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#hero" class="nav-link active" id="link-home">Home</a>
+        <a href="#communities" class="nav-link" id="link-communities">Communities</a>
+        <a href="#channels" class="nav-link" id="link-channels">Channels</a>
+        <a href="#modpacks" class="nav-link" id="link-modpacks">Modpacks</a>
+        <a href="#socials" class="nav-link" id="link-socials">Socials</a>
+        <a href="#faq" class="nav-link" id="link-faq">FAQ</a>
+      </nav>
+
+      <!-- Right Nav Actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">
+          <!-- Moon Icon (Dark Mode active) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun Icon (Light Mode active) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Hamburger Icon for Mobile -->
+        <button class="burger-btn" id="burger-toggle" aria-label="Toggle Menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav">
+    <div class="mobile-nav-links">
+      <a href="#hero" class="mobile-link" id="mob-link-home">Home</a>
+      <a href="#communities" class="mobile-link" id="mob-link-communities">Communities</a>
+      <a href="#channels" class="mobile-link" id="mob-link-channels">Channels</a>
+      <a href="#modpacks" class="mobile-link" id="mob-link-modpacks">Modpacks</a>
+      <a href="#socials" class="mobile-link" id="mob-link-socials">Socials</a>
+      <a href="#faq" class="mobile-link" id="mob-link-faq">FAQ</a>
+    </div>
+  </div>
+
+  <!-- 3. HERO SECTION -->
+  <section class="hero-section" id="hero">
+    <!-- Dynamic Interactive Particle Canvas -->
+    <canvas id="hero-particles"></canvas>
+    <div class="hero-spotlight"></div>
+    
+    <div class="container hero-container">
+      <div class="hero-content" data-reveal>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>MINECRAFT BEDROCK & JAVA COMMUNITY</span>
+        </div>
+        
+        <h1 class="hero-title">
+          GYZENN <span class="gradient-text">COMMUNITY</span>
+        </h1>
+        
+        <div class="hero-subheadline">
+          Mods • Shaders • Resource Packs • Minecraft Bedrock & Java Community
+        </div>
+        
+        <div class="hero-typing-wrap">
+          <span class="typing-prefix">Together we </span>
+          <span id="hero-typewriter">build.</span><span class="cursor-pipe">|</span>
+        </div>
+
+        <div class="hero-ctas">
+          <!-- CTA 1: Join Communities Section -->
+          <a href="#communities" class="btn btn-primary ripple" id="btn-hero-join">
+            <span>Join Community</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </a>
+          <!-- CTA 2: Follow Channels Section -->
+          <a href="#channels" class="btn btn-secondary ripple" id="btn-hero-follow">
+            <span>Follow Channel</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Dashboard Counter Stats Widget -->
+      <div class="stats-dashboard" data-reveal>
+        <div class="stat-card">
+          <div class="stat-num-container">
+            <span class="stat-num" id="stat-online">0</span>
+            <span class="live-dot-pulse"></span>
+          </div>
+          <div class="stat-desc">Online Members</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-active">0</span>
+          <div class="stat-desc">Active Players</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-modpacks">0</span>
+          <div class="stat-desc">Shared Modpacks</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-chats">0</span>
+          <div class="stat-desc">Daily Chats</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMMUNITY CARDS SECTION (Asymmetrical Composition) -->
+  <section class="communities-section" id="communities">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <h2 class="section-title">Our Communities</h2>
+        <div class="title-bar"></div>
+        <p class="section-subtitle">Dua ekosistem utama untuk berkumpul, berkolaborasi, dan berbagi resources Minecraft Bedrock & Java.</p>
+      </div>
+
+      <div class="communities-grid">
+        
+        <!-- CARD 1: GYZENN COMMUNITY -->
+        <div class="community-card card-gyzenn" data-reveal>
+          <div class="card-glow-orb"></div>
+          <div class="card-glass-reflection"></div>
+          
+          <div class="card-header">
+            <div class="profile-avatar-container">
+              <img class="profile-img" src="https://pps.whatsapp.net/m1/v/t24/An9jE_QCwLhwTugUPrTPhpi0XXKHPLftWvVBZkhw1ijc-adOoRVRGI2adJwgOh9-DEidOZqsp6ZASfK3q59ajBHWSf4yrDsOMuzEt3hytos0gSMwqyuk3-naeheWk87Ru81kdLEdNKa1UDXULOg?stp=dst-jpg_tt6&ccb=10-5&oh=01_Q5Aa4gF-wqlr4K82TNcQPuIoW3xDP1VJ8cuCMdqAjrhAfdS-Mg&oe=6A1C5F89&_nc_sid=5e03e0&_nc_cat=106" alt="Gyzenn Community Logo" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=gyzenn'">
+              <div class="avatar-ring"></div>
+            </div>
+            <div class="profile-details">
+              <h3 class="card-title">Gyzenn Community</h3>
+              <div class="indicator-row">
+                <span class="online-indicator"></span>
+                <span class="indicator-text"><span id="fake-online-1">540</span> Online</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <p class="card-description">
+              Komunitas Minecraft Bedrock & Java buat lu yang suka build, explore, survival, dan mabar santai bareng.
+            </p>
+
+            <div class="features-list-wrapper">
+              <h4 class="sub-header-features">What We Offer</h4>
+              <ul class="features-list">
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Skill naik pelan-pelan</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Temen mabar nambah</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>GyzenBot bantu fitur grup makin hidup</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Santai tapi tetap respect</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Mini Rules Container -->
+            <div class="mini-rules-box">
+              <span class="rules-tag">PROTOCOL RULES</span>
+              <div class="mini-rules-grid">
+                <div class="rule-mini-item">🚫 Spam = mute</div>
+                <div class="rule-mini-item">🚫 Drama = skip</div>
+                <div class="rule-mini-item">🔥 Toxic santai, jangan kelewatan</div>
+                <div class="rule-mini-item">⭐ Masuk, nikmati, kontribusi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <a href="https://chat.whatsapp.com/Kyn5WvX7DlPEdUuld7K9iJ" target="_blank" class="btn btn-card-primary glow-cyan ripple">
+              <span>Join Group Chat</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbBhyH347Xe8WNtwwL2j" target="_blank" class="btn btn-card-secondary ripple">
+              <span>Follow Channel</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- CARD 2: AXÈLL COMMUNITY -->
+        <div class="community-card card-axell" data-reveal>
+          <div class="card-glow-orb-purple"></div>
+          <div class="card-glass-reflection"></div>
+          
+          <div class="card-header">
+            <div class="profile-avatar-container">
+              <img class="profile-img" src="https://media-cgk2-2.cdn.whatsapp.net/v/t61.24694-24/675514729_963411292988535_6297659932882830988_n.jpg?ccb=11-4&oh=01_Q5Aa4gE9CjRBr4y-Y24z1J4QvPTs5fENL7hK-hZjHskbdlLizg&oe=6A2548B6&_nc_sid=5e03e0&_nc_cat=103" alt="AxèlL Community Logo" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=axell'">
+              <div class="avatar-ring-purple"></div>
+            </div>
+            <div class="profile-details">
+              <h3 class="card-title">AxèlL Community</h3>
+              <div class="indicator-row">
+                <span class="online-indicator active-indicator"></span>
+                <span class="indicator-text"><span id="fake-online-2">320</span> Online</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <p class="card-description">
+              GB orang-orang Pojav & Bedrock. Tempat share modpack, resource, dan komunitas mabar seru tanpa batas.
+            </p>
+
+            <!-- Admin list with badges -->
+            <div class="admin-badges-section">
+              <h4 class="admin-badges-title">Owner & Staff Core</h4>
+              <div class="admin-badges-grid">
+                <!-- Owner -->
+                <div class="admin-badge owner" title="Owner">
+                  <div class="badge-avatar">A</div>
+                  <div class="badge-info">
+                    <span class="badge-name">AxelL</span>
+                    <span class="badge-role">Owner</span>
+                  </div>
+                </div>
+                <!-- Admin 1 -->
+                <div class="admin-badge staff" title="Admin">
+                  <div class="badge-avatar">G</div>
+                  <div class="badge-info">
+                    <span class="badge-name">Gyzen</span>
+                    <span class="badge-role">Admin</span>
+                  </div>
+                </div>
+                <!-- Admin 2 -->
+                <div class="admin-badge staff" title="Admin">
+                  <div class="badge-avatar">F</div>
+                  <div class="badge-info">
+                    <span class="badge-name">Fazry</span>
+                    <span class="badge-role">Admin</span>
+                  </div>
+                </div>
+                <!-- Admin 3 -->
+                <div class="admin-badge staff" title="Admin">
+                  <div class="badge-avatar">D</div>
+                  <div class="badge-info">
+                    <span class="badge-name">Dika</span>
+                    <span class="badge-role">Admin</span>
+                  </div>
+                </div>
+                <!-- Admin 4 -->
+                <div class="admin-badge staff" title="Admin">
+                  <div class="badge-avatar">K</div>
+                  <div class="badge-info">
+                    <span class="badge-name">Kepin</span>
+                    <span class="badge-role">Admin</span>
+                  </div>
+                </div>
+                <!-- Admin 5 -->
+                <div class="admin-badge staff" title="Admin">
+                  <div class="badge-avatar">D</div>
+                  <div class="badge-info">
+                    <span class="badge-name">Dean</span>
+                    <span class="badge-role">Admin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Accordion for Admin channels -->
+            <div class="admin-channels-disclosure">
+              <button class="disclosure-trigger" id="btn-admin-channels-toggle">
+                <span>View Staff Channels</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="disclosure-content" id="admin-channels-content">
+                <div class="channels-links-list">
+                  <a href="https://whatsapp.com/channel/0029VbBA23wId7nJmPUQz32s" target="_blank" class="channel-link-item">
+                    <span>Saluran AxelL 1</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                  <a href="https://whatsapp.com/channel/0029VbCeGO3F1YlboDxbRy2C" target="_blank" class="channel-link-item">
+                    <span>Saluran AxelL 2</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                  <a href="https://whatsapp.com/channel/0029VbBhyH347Xe8WNtwwL2j" target="_blank" class="channel-link-item">
+                    <span>Saluran Gyzen</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                  <a href="https://whatsapp.com/channel/0029Vb6FTYAAojYo3YEF8I2m" target="_blank" class="channel-link-item">
+                    <span>Saluran Fazry</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                  <a href="https://whatsapp.com/channel/0029Vb7qpTd6mYPH9NJb1r3a" target="_blank" class="channel-link-item">
+                    <span>Saluran Dika</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                  <a href="https://whatsapp.com/channel/0029VbC8b3h5K3zO79iDD53o" target="_blank" class="channel-link-item">
+                    <span>Saluran Kepin</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                  <a href="https://whatsapp.com/channel/0029VbB6IBGJ93wd3Zzp7r0Y" target="_blank" class="channel-link-item">
+                    <span>Saluran deanMC</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Promotion Rules Notice -->
+            <div class="promo-notice-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>Bebas share link promosi asal tag admin. Share link aneh-aneh langsung di-kick!</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <a href="https://chat.whatsapp.com/EozIWLmesrjKsudbqSa3NK?mode=gi_t" target="_blank" class="btn btn-card-primary glow-purple ripple">
+              <span>Join Group Chat</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CHANNELS SECTION (WhatsApp Channel & TikTok) -->
+  <section class="channels-section" id="channels">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <h2 class="section-title">Featured Channels</h2>
+        <div class="title-bar"></div>
+        <p class="section-subtitle">Dapatkan update terkini seputar modpack, shader, config, dan konten gameplay eksklusif.</p>
+      </div>
+
+      <div class="channels-grid">
+        
+        <!-- CARD 1: MAIN WHATSAPP CHANNEL -->
+        <div class="channel-card wa-channel" data-reveal>
+          <div class="channel-glow"></div>
+          <div class="channel-shine"></div>
+          <div class="channel-badge">OFFICIAL BROADCAST</div>
+          
+          <div class="channel-content">
+            <div class="channel-icon-circle wa-icon">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </div>
+            <h3 class="channel-card-title">Gyzenn Community Saluran</h3>
+            <p class="channel-card-desc">
+              Pusat pembagian modpack, resource pack terbaru, link mabar, dan pengumuman penting secara instan.
+            </p>
+            
+            <div class="channel-stats">
+              <div class="stat-val"><span id="wa-followers-counter">0</span></div>
+              <div class="stat-lbl">Followers di WhatsApp</div>
+            </div>
+
+            <!-- Simulated live updates within the card -->
+            <div class="card-notification-ticker">
+              <div class="ticker-pulse"></div>
+              <span class="ticker-text" id="wa-ticker-message">Fazry baru saja membagikan shader sodium baru...</span>
+            </div>
+          </div>
+
+          <a href="https://whatsapp.com/channel/0029VbBhyH347Xe8WNtwwL2j" target="_blank" class="btn btn-channel-action btn-wa glow-cyan ripple">
+            <span>Follow Channel</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+
+        <!-- CARD 2: TIKTOK PROFILE -->
+        <div class="channel-card tiktok-channel" data-reveal>
+          <div class="channel-glow"></div>
+          <div class="channel-shine"></div>
+          <div class="channel-badge">TIKTOK CREATOR</div>
+          
+          <div class="channel-content">
+            <div class="tiktok-profile-header">
+              <div class="tiktok-avatar-wrapper">
+                <img class="tiktok-img" src="https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/0bf64cfb7e38a9d344c35ed056125085~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=9fbe3382&x-expires=1780164000&x-signature=Y3r7QFomMgd3f8mz7mcJ8QySAsQ%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my" alt="TikTok Profile" onerror="this.src='https://api.dicebear.com/7.x/identicon/svg?seed=giovmare'">
+                <div class="tiktok-avatar-glow"></div>
+              </div>
+              <div class="tiktok-info">
+                <h3 class="tiktok-username">@giovmare</h3>
+                <span class="tiktok-tag">Minecraft Content Creator</span>
+              </div>
+            </div>
+            
+            <p class="channel-card-desc">
+              Pantau showcase modpack visual kece, shader sinematik, serta tips optimization Minecraft Pojav Launcher & Bedrock.
+            </p>
+
+            <div class="channel-stats">
+              <div class="stat-val"><span id="tiktok-likes-counter">0</span></div>
+              <div class="stat-lbl">Simulated Live Views & Likes</div>
+            </div>
+
+            <div class="card-notification-ticker">
+              <div class="ticker-pulse-red"></div>
+              <span class="ticker-text" id="tiktok-ticker-message">User rian_mc menyukai showcase video modpack...</span>
+            </div>
+          </div>
+
+          <a href="https://www.tiktok.com/@giovmare?is_from_webapp=1&sender_device=pc" target="_blank" class="btn btn-channel-action btn-tiktok glow-pink ripple">
+            <span>Follow TikTok</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MODPACK DOWNLOAD SECTION (Interactive Simulation Console) -->
+  <section class="modpack-section" id="modpacks">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <h2 class="section-title">Recommended Modpack</h2>
+        <div class="title-bar"></div>
+        <p class="section-subtitle">Optimized shaders, sodium tweaks, and premium visual packs.</p>
+      </div>
+
+      <div class="download-wrapper" data-reveal>
+        <div class="download-console">
+          
+          <!-- Terminal Header -->
+          <div class="console-header">
+            <div class="dot-buttons">
+              <span class="dot-btn red"></span>
+              <span class="dot-btn yellow"></span>
+              <span class="dot-btn green"></span>
+            </div>
+            <div class="console-title">secure_modpack_downloader.sh</div>
+            <div class="console-security-badge">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#00f2fe" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>SECURED SCAN</span>
+            </div>
+          </div>
+          
+          <!-- Console Container Body -->
+          <div class="console-body">
+            
+            <!-- STAGE 1: INITIATE -->
+            <div class="console-stage active" id="stage-start">
+              <div class="dl-icon-container">
+                <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="url(#gyzGrad)" stroke-width="1.5">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <h3 class="modpack-title">Gyzenn Sodium Modpack v4.2</h3>
+              <p class="modpack-meta">Size: 784.3 MB &bull; Files: 128 Mods &bull; Shaders Included</p>
+              
+              <button class="btn btn-console-trigger glow-cyan ripple" id="btn-trigger-download">
+                <span>INTRUSION CHECK &amp; DOWNLOAD</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+              </button>
+            </div>
+
+            <!-- STAGE 2: INTEGRITY SCAN -->
+            <div class="console-stage" id="stage-scanning">
+              <div class="scanner-container">
+                <div class="scanner-orb">
+                  <div class="radar-line"></div>
+                </div>
+                <div class="scanner-details">
+                  <h4 class="scanner-headline">RUNNING INTEGRITY DIAGNOSTICS</h4>
+                  <p class="console-log-status" id="scanner-status-log">Loading file hashes...</p>
+                  
+                  <div class="scanner-bar-container">
+                    <div class="scanner-bar-fill" id="scanner-progress-bar"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 3: DOWNLOAD PROGRESS -->
+            <div class="console-stage" id="stage-downloading">
+              <div class="downloading-container">
+                <div class="circular-progress-wrap">
+                  <svg width="120" height="120" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="5"></circle>
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#gyzGrad)" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="264" id="downloading-circle" stroke-linecap="round"></circle>
+                  </svg>
+                  <div class="download-percent-text" id="download-percent-num">0%</div>
+                </div>
+                <div class="downloading-info">
+                  <h4 class="download-headline">DOWNLOADING PACK ARCHIVE</h4>
+                  <p class="download-stats-details" id="download-speed-info">Speed: -- MB/s &bull; Time: --</p>
+                  
+                  <div class="flat-bar-bg">
+                    <div class="flat-bar-fill" id="download-flat-progress"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 4: SUCCESS AND REDIRECT -->
+            <div class="console-stage" id="stage-complete">
+              <div class="success-icon-wrap">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#00f2fe" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <h3 class="success-title">SECURE ACCESS GRANTED</h3>
+              <p class="success-desc">File integrity verified (SHA-256 OK). Launching connection to host servers...</p>
+              
+              <div class="console-btn-row">
+                <button class="btn btn-console-action ripple" id="btn-manual-redirect">
+                  <span>Open Drive Link</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </button>
+                <button class="btn btn-console-action secondary ripple" id="btn-reset-download">
+                  <span>Scan Again</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ SECTION (Premium Accordion) -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="title-bar"></div>
+        <p class="section-subtitle">Beberapa hal mendasar yang sering ditanyakan oleh anggota komunitas.</p>
+      </div>
+
+      <div class="faq-accordion-container" data-reveal>
+        
+        <!-- Accordion Item 1 -->
+        <div class="faq-card">
+          <button class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Apa itu Gyzenn Community?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              Gyzenn Community adalah wadah mabar, diskusi, dan kolaborasi bagi para pemain Minecraft Bedrock dan Java Edition. Kami fokus menciptakan ruang bermain yang asyik, solid, dan supportif, lengkap dengan integrasi bot khusus dan sharing file resources yang aman.
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion Item 2 -->
+        <div class="faq-card">
+          <button class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Fokus komunitas ini apa?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              Fokus utama kami adalah mabar survival/explore, mempermudah sharing modpack, shader, dan config premium, serta membina interaksi yang positif antarsesama modder PojavLauncher dan Bedrock Edition.
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion Item 3 -->
+        <div class="faq-card">
+          <button class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Bisa share modpack?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              Tentu bisa! Kami sangat mendukung anggota yang ingin berbagi modpack, shader, texture pack buatan sendiri maupun modifikasi dari luar, selama file tersebut aman dan mencantumkan deskripsi yang jelas.
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion Item 4 -->
+        <div class="faq-card">
+          <button class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Aman download resource di sini?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              Sangat aman. Setiap resource dan modpack yang direkomendasikan secara resmi oleh admin telah melewati pengecekan internal untuk memastikan bebas dari virus, malware, maupun backdoor yang membahayakan device Pojav/Bedrock Anda.
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion Item 5 -->
+        <div class="faq-card">
+          <button class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Bisa promosi?</span>
+            <span class="faq-chevron">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-content-inner">
+              Di grup AxèlL Community (Group Chat 2), Anda bebas membagikan link promosi (seperti channel youtube, server Minecraft, dll) asalkan melakukan tag ke admin aktif terlebih dahulu. Share link aneh-aneh (phishing/konten terlarang) akan berakibat kick instan.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER -->
+  <footer class="footer" id="socials">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Brand Info Column -->
+        <div class="footer-brand-col">
+          <a href="#hero" class="footer-logo">
+            <svg viewBox="0 0 100 100" width="36" height="36">
+              <path d="M50,15 L85,32 L85,68 L50,85 L15,68 L15,32 Z" fill="none" stroke="url(#gyzGrad)" stroke-width="6" stroke-linejoin="round" />
+              <circle cx="50" cy="50" r="10" fill="url(#gyzGrad)" />
+            </svg>
+            <span>GYZENN</span>
+          </a>
+          <p class="footer-brand-desc">
+            Komunitas gaming premium dengan fokus visual sinematik, sharing resource, dan pengalaman mabar yang seru.
+          </p>
+        </div>
+
+        <!-- Fast Links Column -->
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Community Links</h4>
+          <a href="https://chat.whatsapp.com/Kyn5WvX7DlPEdUuld7K9iJ" target="_blank" class="footer-link">WhatsApp Group 1</a>
+          <a href="https://chat.whatsapp.com/EozIWLmesrjKsudbqSa3NK?mode=gi_t" target="_blank" class="footer-link">WhatsApp Group 2</a>
+          <a href="https://whatsapp.com/channel/0029VbBhyH347Xe8WNtwwL2j" target="_blank" class="footer-link">Official Channel</a>
+        </div>
+
+        <!-- Social Media Column -->
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Social Links</h4>
+          <a href="https://www.tiktok.com/@giovmare?is_from_webapp=1&sender_device=pc" target="_blank" class="footer-link">TikTok Creator</a>
+          <a href="#modpacks" class="footer-link">Modpack Link</a>
+          <a href="#faq" class="footer-link">FAQ Hub</a>
+        </div>
+
+        <!-- Disclaimer Notice Column -->
+        <div class="footer-links-col">
+          <h4 class="footer-heading">Disclaimer</h4>
+          <p class="footer-disclaimer-text">
+            Website ini dibuat sebagai landing page komunitas dan seluruh fitur hanya bersifat informasi/interaktif. Minecraft adalah merek dagang dari Mojang Synergies AB.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; 2026 Gyzenn Community. Designed for visual excellence. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. LIVE COMMUNITY ACTIVITY (Floating Toast Notification Stack) -->
+  <div class="toast-stack-container" id="toast-stack"></div>
+
+  <!-- JavaScript File -->
+  <script src="script.js"></script>
+</body>
+</html>
